@@ -27,16 +27,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract trainer ZIP
+      - name: Prepare redirect to the login-protected address
         run: |
-          mkdir -p /tmp/trainer _site
-          unzip -q B737-Trainer-WebApp.zip -d /tmp/trainer
-          INDEX=$(find /tmp/trainer -name index.html -print -quit)
-          if [ -z "$INDEX" ]; then
-            echo "index.html not found"
-            exit 1
-          fi
-          cp -R "$(dirname "$INDEX")"/. _site/
+          mkdir -p _site
+          cp -R redirect/. _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

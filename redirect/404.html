@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B737 Trainer has moved</title>
+<script>
+(function(){
+  var base='/B737-Trainer', p=location.pathname;
+  if(p.indexOf(base)===0) p=p.slice(base.length);
+  if(!p||p==='/index.html') p='/';
+  var to='https://b737trainer.pages.dev'+p+location.search+location.hash;
+  if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}
+  if(window.caches&&caches.keys){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){});}
+  setTimeout(function(){location.replace(to)},300);
+  window.__to=to;
+})();
+</script>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 1.2em;color:#1b2a3a}a{color:#1b4f8a}</style>
+</head><body>
+<h1>B737 Trainer has moved</h1>
+<p>The trainer is now at <a id="go" href="https://b737trainer.pages.dev/">b737trainer.pages.dev</a> and asks you to sign in with your email.</p>
+<p>Opening it now. If nothing happens, tap the link.</p>
+<script>document.getElementById('go').href=window.__to;</script>
+</body></html>
